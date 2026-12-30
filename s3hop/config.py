@@ -13,7 +13,6 @@ from typing import Pattern
 from .exceptions import InvalidS3UrlError
 from .models import S3Location
 
-
 # Size constants
 KB = 1024
 MB = 1024 * KB
@@ -130,12 +129,8 @@ class FilterConfig:
 
     def __post_init__(self) -> None:
         """Compile regex patterns."""
-        self._include_compiled = [
-            re.compile(self._glob_to_regex(p)) for p in self.include_patterns
-        ]
-        self._exclude_compiled = [
-            re.compile(self._glob_to_regex(p)) for p in self.exclude_patterns
-        ]
+        self._include_compiled = [re.compile(self._glob_to_regex(p)) for p in self.include_patterns]
+        self._exclude_compiled = [re.compile(self._glob_to_regex(p)) for p in self.exclude_patterns]
 
     @staticmethod
     def _glob_to_regex(pattern: str) -> str:

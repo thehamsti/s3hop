@@ -221,15 +221,21 @@ class TestTransferAnalysis:
     def test_analysis_counts(self) -> None:
         """Test analysis count calculations."""
         obj1 = S3Object(
-            key="file1.txt", size=100, etag="a",
+            key="file1.txt",
+            size=100,
+            etag="a",
             last_modified=datetime.now(timezone.utc),
         )
         obj2 = S3Object(
-            key="file2.txt", size=200, etag="b",
+            key="file2.txt",
+            size=200,
+            etag="b",
             last_modified=datetime.now(timezone.utc),
         )
         obj3 = S3Object(
-            key="file3.txt", size=300, etag="c",
+            key="file3.txt",
+            size=300,
+            etag="c",
             last_modified=datetime.now(timezone.utc),
         )
 

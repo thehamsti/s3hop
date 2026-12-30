@@ -90,7 +90,8 @@ Examples:
     # Parallelism options
     parallel_group = parser.add_argument_group("Parallelism Options")
     parallel_group.add_argument(
-        "-w", "--workers",
+        "-w",
+        "--workers",
         type=int,
         default=DEFAULT_MAX_WORKERS,
         metavar="N",
@@ -181,7 +182,8 @@ Examples:
     # Behavior options
     behavior_group = parser.add_argument_group("Behavior Options")
     behavior_group.add_argument(
-        "-n", "--dry-run",
+        "-n",
+        "--dry-run",
         action="store_true",
         help="Show what would be transferred without actually transferring",
     )
@@ -189,12 +191,14 @@ Examples:
     # Output options
     output_group = parser.add_argument_group("Output Options")
     output_group.add_argument(
-        "-v", "--verbose",
+        "-v",
+        "--verbose",
         action="store_true",
         help="Enable verbose output with debug logging",
     )
     output_group.add_argument(
-        "-q", "--quiet",
+        "-q",
+        "--quiet",
         action="store_true",
         help="Suppress all output except errors",
     )
@@ -338,6 +342,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Unexpected error: {e}", file=sys.stderr)
         if config.verbose:
             import traceback
+
             traceback.print_exc()
         return 1
 
