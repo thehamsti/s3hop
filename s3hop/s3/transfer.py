@@ -213,9 +213,7 @@ class TransferManager:
 
         if self._config.dry_run:
             logger.info("Dry run mode - no files will be transferred")
-            return self._create_dry_run_summary(
-                analysis, start_time, extension_stats
-            )
+            return self._create_dry_run_summary(analysis, start_time, extension_stats)
 
         # Execute parallel transfers
         if analysis.to_transfer:
@@ -229,7 +227,11 @@ class TransferManager:
             # Update extension stats
             for result in results:
                 if result.success:
-                    ext = result.source_key.rsplit(".", 1)[-1].lower() if "." in result.source_key else "no_extension"
+                    ext = (
+                        result.source_key.rsplit(".", 1)[-1].lower()
+                        if "." in result.source_key
+                        else "no_extension"
+                    )
                     if ext not in extension_stats:
                         extension_stats[ext] = {"count": 0, "size": 0}
                     extension_stats[ext]["count"] += 1
@@ -368,9 +370,7 @@ class TransferManager:
                 # Create progress callback for this file
                 def upload_callback(bytes_transferred: int) -> None:
                     if self._progress_tracker:
-                        self._progress_tracker.update_progress(
-                            bytes_transferred=bytes_transferred
-                        )
+                        self._progress_tracker.update_progress(bytes_transferred=bytes_transferred)
 
                 # Upload to destination
                 self._upload_with_config(
@@ -427,9 +427,7 @@ class TransferManager:
         duration = time.time() - start_time
         error_msg = str(last_error) if last_error else "Unknown error"
 
-        logger.error(
-            f"Failed to transfer {item.source.key} after {retries} retries: {error_msg}"
-        )
+        logger.error(f"Failed to transfer {item.source.key} after {retries} retries: {error_msg}")
 
         return TransferResult(
             source_key=item.source.key,

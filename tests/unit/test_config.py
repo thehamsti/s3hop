@@ -5,15 +5,15 @@ import pytest
 from s3hop.config import (
     DEFAULT_MAX_WORKERS,
     DEFAULT_REGION,
+    GB,
+    KB,
+    MB,
     FilterConfig,
     MultipartConfig,
     RetryConfig,
     TransferConfig,
     get_relative_path,
     parse_s3_url,
-    KB,
-    MB,
-    GB,
 )
 from s3hop.exceptions import InvalidS3UrlError
 from s3hop.models import S3Location

@@ -182,8 +182,7 @@ def print_summary(
         )
         for ext, stats in sorted_stats[:10]:
             print(
-                f"  .{ext}: {stats['count']} files, "
-                f"{humanize.naturalsize(stats['size'])}",
+                f"  .{ext}: {stats['count']} files, " f"{humanize.naturalsize(stats['size'])}",
                 file=stream,
             )
 

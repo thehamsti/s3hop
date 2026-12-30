@@ -81,7 +81,9 @@ class S3ConnectionError(S3HopError):
 class BucketAccessError(S3ConnectionError):
     """Raised when access to a bucket is denied."""
 
-    def __init__(self, bucket: str, operation: str, original_error: Exception | None = None) -> None:
+    def __init__(
+        self, bucket: str, operation: str, original_error: Exception | None = None
+    ) -> None:
         super().__init__(
             f"Access denied for {operation} operation on bucket",
             bucket=bucket,

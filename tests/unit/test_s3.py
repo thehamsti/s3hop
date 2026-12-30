@@ -7,7 +7,7 @@ import pytest
 
 from s3hop.config import FilterConfig, TransferConfig
 from s3hop.models import S3Location, S3Object, TransferStatus
-from s3hop.s3.analysis import analyze_transfer_needs, list_objects, _needs_update
+from s3hop.s3.analysis import _needs_update, analyze_transfer_needs, list_objects
 
 
 class TestListObjects:
@@ -149,9 +149,7 @@ class TestAnalyzeTransferNeeds:
         source_loc = S3Location(bucket="src", prefix="prefix/")
         dest_loc = S3Location(bucket="dst", prefix="dest/")
 
-        analysis = analyze_transfer_needs(
-            source_objects, dest_objects, source_loc, dest_loc
-        )
+        analysis = analyze_transfer_needs(source_objects, dest_objects, source_loc, dest_loc)
 
         assert analysis.transfer_count == 2
         assert analysis.existing_count == 0
@@ -183,9 +181,7 @@ class TestAnalyzeTransferNeeds:
         source_loc = S3Location(bucket="src", prefix="src/")
         dest_loc = S3Location(bucket="dst", prefix="dst/")
 
-        analysis = analyze_transfer_needs(
-            source_objects, dest_objects, source_loc, dest_loc
-        )
+        analysis = analyze_transfer_needs(source_objects, dest_objects, source_loc, dest_loc)
 
         assert analysis.transfer_count == 0
         assert analysis.existing_count == 1
@@ -215,9 +211,7 @@ class TestAnalyzeTransferNeeds:
         source_loc = S3Location(bucket="src", prefix="src/")
         dest_loc = S3Location(bucket="dst", prefix="dst/")
 
-        analysis = analyze_transfer_needs(
-            source_objects, dest_objects, source_loc, dest_loc
-        )
+        analysis = analyze_transfer_needs(source_objects, dest_objects, source_loc, dest_loc)
 
         assert analysis.transfer_count == 1
         assert analysis.update_count == 1
@@ -228,35 +222,48 @@ class TestAnalyzeTransferNeeds:
         now = datetime.now(timezone.utc)
         source_objects = {
             "new.txt": S3Object(
-                key="new.txt", size=100, etag="aaa111",
-                last_modified=now, relative_path="new.txt",
+                key="new.txt",
+                size=100,
+                etag="aaa111",
+                last_modified=now,
+                relative_path="new.txt",
             ),
             "existing.txt": S3Object(
-                key="existing.txt", size=200, etag="bbb222",
-                last_modified=now, relative_path="existing.txt",
+                key="existing.txt",
+                size=200,
+                etag="bbb222",
+                last_modified=now,
+                relative_path="existing.txt",
             ),
             "updated.txt": S3Object(
-                key="updated.txt", size=300, etag="cccnew333",  # No dash
-                last_modified=now, relative_path="updated.txt",
+                key="updated.txt",
+                size=300,
+                etag="cccnew333",  # No dash
+                last_modified=now,
+                relative_path="updated.txt",
             ),
         }
         dest_objects = {
             "existing.txt": S3Object(
-                key="existing.txt", size=200, etag="bbb222",
-                last_modified=now, relative_path="existing.txt",
+                key="existing.txt",
+                size=200,
+                etag="bbb222",
+                last_modified=now,
+                relative_path="existing.txt",
             ),
             "updated.txt": S3Object(
-                key="updated.txt", size=300, etag="cccold333",  # No dash, different
-                last_modified=now, relative_path="updated.txt",
+                key="updated.txt",
+                size=300,
+                etag="cccold333",  # No dash, different
+                last_modified=now,
+                relative_path="updated.txt",
             ),
         }
 
         source_loc = S3Location(bucket="src", prefix="")
         dest_loc = S3Location(bucket="dst", prefix="")
 
-        analysis = analyze_transfer_needs(
-            source_objects, dest_objects, source_loc, dest_loc
-        )
+        analysis = analyze_transfer_needs(source_objects, dest_objects, source_loc, dest_loc)
 
         assert analysis.transfer_count == 2
         assert analysis.existing_count == 1

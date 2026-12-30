@@ -95,9 +95,7 @@ class TransferService:
             # Validate bucket access
             logger.info("Validating bucket access...")
             self._source_client.validate_bucket_access(source_location.bucket)
-            self._dest_client.validate_bucket_access(
-                dest_location.bucket, write_access=True
-            )
+            self._dest_client.validate_bucket_access(dest_location.bucket, write_access=True)
 
             # List objects from both buckets (in parallel)
             if not self._config.quiet:
