@@ -1,5 +1,7 @@
 """Tests for s3hop S3 operations."""
 
+from __future__ import annotations
+
 from datetime import datetime, timezone
 from unittest.mock import Mock, patch
 
